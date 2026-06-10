@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThinkSpace — English Education, Unwira Kupang</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --ink-mid: #3d3d5c;
+    --ink-soft: #6b6b8a;
+    --cream: #faf9f6;
+    --paper: #ffffff;
+    --accent: #c0392b;
+    --accent-soft: #f9eded;
+    --teal: #1a7a6e;
+    --teal-soft: #e8f5f3;
+    --amber: #b5620a;
+    --amber-soft: #fdf3e7;
+    --purple: #5c3d8f;
+    --purple-soft: #f0eaf8;
+    --green: #1e6b3c;
+    --green-soft: #e8f5ee;
+    --border: #e8e6e0;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    border-bottom: 3px solid var(--accent);
+  }
+  .masthead-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .masthead-left { flex: 1; min-width: 200px; }
+  .masthead-flag {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .masthead-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+  .masthead-title span {
+    color: var(--accent);
+  }
+  .masthead-tagline {
+    margin-top: 0.75rem;
+    font-size: 13px;
+    color: #9999bb;
+    font-style: italic;
+  }
+  .masthead-right {
+    text-align: right;
+    font-size: 12px;
+    color: #9999bb;
+    line-height: 1.8;
+  }
+  .masthead-right strong {
+    display: block;
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.9rem 1.1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-inner a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  .nav-inner a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-header .section-icon { font-size: 1.3rem; }
+  .section-header .entry-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ── ARTICLE CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .card-color-bar { height: 3px; }
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .card-category {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .card-excerpt {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-author { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .card-date { font-size: 11px; color: var(--ink-soft); }
+  .card-read-btn {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  /* Category color themes */
+  .theme-news .card-color-bar { background: var(--accent); }
+  .theme-news .card-category { color: var(--accent); }
+  .theme-voices .card-color-bar { background: var(--teal); }
+  .theme-voices .card-category { color: var(--teal); }
+  .theme-academic .card-color-bar { background: var(--purple); }
+  .theme-academic .card-category { color: var(--purple); }
+  .theme-creative .card-color-bar { background: var(--amber); }
+  .theme-creative .card-category { color: var(--amber); }
+  .theme-culture .card-color-bar { background: var(--green); }
+  .theme-culture .card-category { color: var(--green); }
+
+  /* ── FEATURED / HERO CARD ── */
+  .featured-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .featured-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .featured-color-panel {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    min-height: 180px;
+  }
+  .featured-color-panel .big-letter {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    user-select: none;
+  }
+  .featured-body { padding: 1.75rem; display: flex; flex-direction: column; justify-content: center; }
+  .featured-flag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+  .featured-excerpt {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .featured-meta { font-size: 12px; color: var(--ink-soft); }
+  .featured-meta strong { color: var(--ink); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.5rem 0 2.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #9999bb;
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 2rem;
+  }
+  footer strong { color: var(--paper); }
+
+  /* ── HOW TO ADD NEW ENTRY (comment visible in source) ── */
+  /* 
+    TO ADD A NEW ARTICLE:
+    1. Find the correct section (school-news / student-voices / academic-corner / creative-works / culture-wisdom)
+    2. Copy one <div class="card theme-XXX"> block
+    3. Paste it inside the <div class="card-grid"> of that section
+    4. Replace: card-title, card-excerpt, card-author, card-date
+    5. Save the file and re-upload to your hosting
+  */
+
+  @media (max-width: 600px) {
+    .masthead-inner { padding: 1.5rem 1rem 1rem; }
+    .masthead-right { display: none; }
+    .featured-card { grid-template-columns: 1fr; }
+    .featured-color-panel { min-height: 80px; }
+    .container { padding: 1.5rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     MASTHEAD
+═══════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-left">
+      <div class="masthead-flag">English Education · Unwira Kupang</div>
+      <div class="masthead-title">Think<span>Space</span></div>
+      <div class="masthead-tagline">A space for student voices, ideas, and creativity</div>
+    </div>
+    <div class="masthead-right">
+      <strong>Vol. 1 · 2025</strong>
+      Universitas Katolik Widya Mandira<br>
+      Kupang, Nusa Tenggara Timur
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#school-news" class="active">📰 School News</a>
+    <a href="#student-voices">✍️ Student Voices</a>
+    <a href="#academic-corner">📚 Academic Corner</a>
+    <a href="#creative-works">🎨 Creative Works</a>
+    <a href="#culture-wisdom">🌍 Culture & Local Wisdom</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1: SCHOOL NEWS
+  ═══════════════════════════════════════ -->
+  <section id="school-news">
+    <div class="section-header">
+      <span class="section-icon">📰</span>
+      <h2>School News</h2>
+      <span class="entry-count">3 entries</span>
+    </div>
+
+    <!-- FEATURED ENTRY -->
+    <div class="featured-card">
+      <div class="featured-color-panel" style="background: #c0392b;">
+        <div class="big-letter">N</div>
+      </div>
+      <div class="featured-body">
+        <div class="featured-flag">📰 Featured · School News</div>
+        <div class="featured-title">Unwira Hosts International Forum on Water and Circular Economy</div>
+        <div class="featured-excerpt">Over two days in June 2025, Unwira Kupang welcomed academics and practitioners from across Indonesia and abroad to discuss sustainable water management and circular economy practices in the context of NTT.</div>
+        <div class="featured-meta">By <strong>Maria Goreti Lelo</strong> · June 5, 2025</div>
+      </div>
+    </div>
+
+    <!-- CARD GRID -->
+    <div class="card-grid">
+
+      <!-- CARD: copy this block to add a new School News entry -->
+      <div class="card theme-news">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Announcement</div>
+          <div class="card-title">English Speech Contest Open for Registration</div>
+          <div class="card-excerpt">The annual English Speech Contest is now open. Students from all study programs are welcome to participate. The theme this year is "Youth Voice for a Sustainable NTT." Registration closes July 10.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Yohanes Dami Soba</div>
+            <div class="card-date">June 8, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-news">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Achievement</div>
+          <div class="card-title">Three Students Win at Regional English Olympiad</div>
+          <div class="card-excerpt">Congratulations to Theresia Kolo, Dominikus Rasi, and Filomena Bere who brought home medals from the Regional English Olympiad held in Kupang last month. Their achievement reflects the dedication of the whole program.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Agustinus Mau</div>
+            <div class="card-date">May 20, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2: STUDENT VOICES
+  ═══════════════════════════════════════ -->
+  <section id="student-voices">
+    <div class="section-header">
+      <span class="section-icon">✍️</span>
+      <h2>Student Voices</h2>
+      <span class="entry-count">3 entries</span>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card theme-voices">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Opinion</div>
+          <div class="card-title">Why We Need More English in Our Daily Lives</div>
+          <div class="card-excerpt">English is not just a subject we study for exams. It is a tool that opens doors — for scholarships, for work, for connecting with the world beyond NTT. We should stop treating it as a burden and start seeing it as a bridge.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Rosalinda Nahak</div>
+            <div class="card-date">June 1, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-voices">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Personal Experience</div>
+          <div class="card-title">Learning English in a Village with No Internet</div>
+          <div class="card-excerpt">I grew up in a small village in Timor. There was no signal, no YouTube, no Google Translate. My only English teacher was a torn dictionary and a determined mind. Here is what that experience taught me about language learning.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Bartolomeus Taek</div>
+            <div class="card-date">May 28, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-voices">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Open Letter</div>
+          <div class="card-title">Dear Future Students of English Education Unwira</div>
+          <div class="card-excerpt">You will doubt yourself. You will wonder if your English is good enough, if you belong here, if you can really become a teacher. I want you to know: those doubts are normal, and they do not define where you will go.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Servatia Belo</div>
+            <div class="card-date">May 15, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3: ACADEMIC CORNER
+  ═══════════════════════════════════════ -->
+  <section id="academic-corner">
+    <div class="section-header">
+      <span class="section-icon">📚</span>
+      <h2>Academic Corner</h2>
+      <span class="entry-count">3 entries</span>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card theme-academic">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Study Tips</div>
+          <div class="card-title">How I Prepared for My English Proficiency Test in 30 Days</div>
+          <div class="card-excerpt">Thirty days sounds short, but with the right plan it is enough. I focused on three things: vocabulary in context, listening through podcasts, and writing one paragraph every day. Here is my exact schedule.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Margaretha Elu</div>
+            <div class="card-date">June 3, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-academic">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Scholarship Info</div>
+          <div class="card-title">LPDP 2025: What You Need to Know Before Applying</div>
+          <div class="card-excerpt">LPDP is one of Indonesia's most prestigious scholarships. Competition is fierce, but students from NTT have a real advantage as applicants from 3T regions. This guide covers eligibility, timeline, and tips from a successful awardee.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Patrisius Daga</div>
+            <div class="card-date">May 25, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-academic">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Exam Preparation</div>
+          <div class="card-title">Understanding Discourse Analysis: A Student Guide</div>
+          <div class="card-excerpt">Many students fear Discourse Analysis because the concepts sound abstract. But at its core, it is simply asking: how does language work in context? This guide breaks down the key concepts with examples from everyday NTT speech.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Kristoforus Watu</div>
+            <div class="card-date">May 10, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4: CREATIVE WORKS
+  ═══════════════════════════════════════ -->
+  <section id="creative-works">
+    <div class="section-header">
+      <span class="section-icon">🎨</span>
+      <h2>Creative Works</h2>
+      <span class="entry-count">3 entries</span>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card theme-creative">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Poem</div>
+          <div class="card-title">Salt and Sun</div>
+          <div class="card-excerpt">The sea does not ask permission / to arrive each morning on our shore. / It simply comes — full, certain, loud — / the way love does, / the way NTT does, / into every part of you.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Yuliana Ola Masan</div>
+            <div class="card-date">June 6, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-creative">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Short Story</div>
+          <div class="card-title">The Last Canoe of Rote</div>
+          <div class="card-excerpt">Old Markus had not taken the canoe out in three years. His hands were slower now, his eyes less sharp. But on the morning his granddaughter asked him to teach her the fishing chant, he found himself reaching for the paddle again.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Emanuel Sine</div>
+            <div class="card-date">May 30, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-creative">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Photography</div>
+          <div class="card-title">Faces of the Market: A Photo Essay</div>
+          <div class="card-excerpt">Every morning before sunrise, the women of Pasar Oebobo arrange their goods with a quiet precision. This photo essay captures the dignity and rhythm of their work — an often-overlooked economy that feeds an entire city.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Anastasia Bria</div>
+            <div class="card-date">May 18, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5: CULTURE & LOCAL WISDOM
+  ═══════════════════════════════════════ -->
+  <section id="culture-wisdom">
+    <div class="section-header">
+      <span class="section-icon">🌍</span>
+      <h2>Culture & Local Wisdom</h2>
+      <span class="entry-count">3 entries</span>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card theme-culture">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Local Tradition</div>
+          <div class="card-title">Lonto Leok: When the Community Sits in a Circle</div>
+          <div class="card-excerpt">In Manggarai tradition, disputes are not settled in courts — they are settled in a circle. Lonto Leok is a communal deliberation practice where elders and community members gather to speak, listen, and resolve conflicts through dialogue rooted in adat law.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Felisitas Goa</div>
+            <div class="card-date">June 4, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-culture">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Folklore</div>
+          <div class="card-title">The Legend of Lake Kelimutu: Three Colors, Three Souls</div>
+          <div class="card-excerpt">The Lio people of Ende say that the three crater lakes of Kelimutu hold the souls of the dead. The young rest in turquoise waters, the old in dark green, and those who have done wrong in a deep black lake that sometimes turns blood red.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Bernadeta Kewa</div>
+            <div class="card-date">May 22, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+      <div class="card theme-culture">
+        <div class="card-color-bar"></div>
+        <div class="card-body">
+          <div class="card-category">Traditional Food</div>
+          <div class="card-title">Se'i and the Language of Smoke</div>
+          <div class="card-excerpt">Se'i is more than smoked meat. It is a preservation method, a celebration food, and a marker of Timorese identity. The slow smoke from a specific wood, the cut of the meat, the time — each detail carries generations of knowledge that no recipe book can fully capture.</div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="card-author">Heribertus Laka</div>
+            <div class="card-date">May 5, 2025</div>
+          </div>
+          <a href="#" class="card-read-btn">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <strong>ThinkSpace</strong> — Digital Majalah Dinding<br>
+  Program Studi Pendidikan Bahasa Inggris · Universitas Katolik Widya Mandira · Kupang, NTT<br>
+  <span style="font-size: 11px; opacity: 0.6; margin-top: 0.5rem; display: block;">Updated regularly · All works belong to their respective student authors</span>
+</footer>
+
+</body>
+</html>
